@@ -1,0 +1,93 @@
+.vision-section {
+  position: relative;
+  padding: 150px 0;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Simple parallax */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.vision-bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(5, 5, 8, 0.85);
+  backdrop-filter: blur(3px);
+  z-index: 1;
+}
+
+.vision-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+.vision-title {
+  font-size: 3.5rem;
+  letter-spacing: 2px;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+}
+
+.vision-text-wrapper {
+  background: rgba(20, 20, 28, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.vision-text-wrapper::before,
+.vision-text-wrapper::after {
+  content: '"';
+  font-family: var(--font-heading);
+  font-size: 6rem;
+  color: rgba(26, 86, 255, 0.2);
+  position: absolute;
+  line-height: 1;
+}
+
+.vision-text-wrapper::before {
+  top: -20px;
+  left: 20px;
+}
+
+.vision-text-wrapper::after {
+  bottom: -60px;
+  right: 20px;
+}
+
+.vision-text {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  line-height: 1.6;
+  font-weight: 600;
+  color: var(--color-text-main);
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .vision-section {
+    padding: 100px 0;
+  }
+  
+  .vision-title {
+    font-size: 2.5rem;
+  }
+  
+  .vision-text {
+    font-size: 1.3rem;
+  }
+  
+  .vision-text-wrapper {
+    padding: 30px 20px;
+  }
+}

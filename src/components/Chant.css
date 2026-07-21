@@ -1,0 +1,113 @@
+.chant-section {
+  background-color: #050508;
+  background-image: 
+    radial-gradient(circle at 100% 0%, rgba(26, 86, 255, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 0% 100%, rgba(255, 215, 0, 0.05) 0%, transparent 40%);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.chant-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.chant-header {
+  flex: 1;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.chant-subtitle {
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+.chant-card {
+  flex: 1.2;
+  background: var(--color-bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--border-radius-lg);
+  padding: 40px;
+  backdrop-filter: blur(10px);
+  position: relative;
+  box-shadow: var(--shadow-card);
+}
+
+.chant-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary-blue), var(--color-accent-gold));
+  border-top-left-radius: var(--border-radius-lg);
+  border-top-right-radius: var(--border-radius-lg);
+}
+
+.chant-title {
+  font-size: 1.8rem;
+  color: var(--color-text-main);
+  margin-bottom: 24px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.chant-lyrics {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #d0d0d0;
+  margin-bottom: 32px;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.chant-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.chant-btn {
+  padding: 12px 24px;
+}
+
+@media (max-width: 992px) {
+  .chant-content {
+    flex-direction: column;
+    gap: 40px;
+  }
+  
+  .chant-header {
+    text-align: center;
+  }
+  
+  .text-left {
+    text-align: center;
+  }
+  
+  .chant-subtitle {
+    margin: 0 auto;
+  }
+  
+  .chant-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .chant-actions {
+    flex-direction: column;
+  }
+  
+  .chant-btn {
+    width: 100%;
+  }
+}
