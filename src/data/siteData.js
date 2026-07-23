@@ -2,7 +2,7 @@
 // Anda dapat mengubah URL gambar di sini tanpa perlu mencari di banyak file komponen.
 
 export const IMAGES = {
-  heroBackground: '/stadium_background.png',
+  heroBackground: '/Lacurva.jpg.jpeg',
   visionMissionBackground: 'https://images.unsplash.com/photo-1574629810360-7efbb1925713?q=80&w=1964&auto=format&fit=crop',
 };
 
@@ -30,45 +30,42 @@ export const NEWS_DATA = [
   }
 ];
 
-export const GALLERY_DATA = [
-  { id: 1, src: 'https://images.unsplash.com/photo-1574629810360-7efbb1925713?q=80&w=1964&auto=format&fit=crop', alt: 'Suporter Tribun', className: 'tall' },
-  { id: 2, src: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=2070&auto=format&fit=crop', alt: 'Bendera Besar', className: 'wide' },
-  { id: 3, src: 'https://images.unsplash.com/photo-1560272564-c83b66b1ad12?q=80&w=2049&auto=format&fit=crop', alt: 'Koreografi', className: '' },
-  { id: 4, src: 'https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?q=80&w=2070&auto=format&fit=crop', alt: 'Chant Bersama', className: 'large' },
-  { id: 5, src: 'https://images.unsplash.com/photo-1518605368461-1e1e38ce716d?q=80&w=2072&auto=format&fit=crop', alt: 'Selebrasi', className: '' },
-  { id: 6, src: 'https://images.unsplash.com/photo-1519315901367-f34bf9150668?q=80&w=2070&auto=format&fit=crop', alt: 'Away Days', className: 'tall' },
+export const GALLERY_DATA = [ 
+ { id: 1, src: '/Lacurva1.jpg.jpeg', alt: 'La Curva Nesala 1', className: 'tall' },
+  { id: 2, src: '/Lacurva2.jpg.jpeg', alt: 'Bendera Besar', className: 'wide' },
+  { id: 3, src: '/Lacurva3.jpg.jpeg', alt: 'Koreografi', className: '' },
+  { id: 4, src: '/Lacurva4.jpg.jpeg', alt: 'Chant Bersama', className: 'large' },
+  { id: 5, src: '/Lacurva5.jpg.jpeg', alt: 'Selebrasi', className: '' },
+  { id: 6, src: '/Lacurva6.jpg.jpeg', alt: 'Away Days', className: 'tall' },
 ];
 
 export const MERCHANDISE_DATA = [
-  { 
-    id: 1, 
-    name: 'Kaos Suporter "One Pride"', 
-    price: 'Rp 120.000', 
-    image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=2080&auto=format&fit=crop',
-    thumbnails: [
-      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=2080&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1503342394128-c104d54dba01?q=80&w=2070&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=1974&auto=format&fit=crop'
-    ]
-  },
-  { 
-    id: 3, 
-    name: 'Syal Rajut Klasik', 
-    price: 'Rp 85.000', 
-    image: 'https://images.unsplash.com/photo-1606248897733-149b2c349dfc?q=80&w=1974&auto=format&fit=crop',
-    thumbnails: [
-      'https://images.unsplash.com/photo-1606248897733-149b2c349dfc?q=80&w=1974&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?q=80&w=1974&auto=format&fit=crop'
-    ]
-  },
-  { 
-    id: 5, 
-    name: 'Stiker Pack Tribun', 
-    price: 'Rp 25.000', 
-    image: 'https://images.unsplash.com/photo-1628151015968-3a4429e9ef04?q=80&w=2072&auto=format&fit=crop',
-    thumbnails: [
-      'https://images.unsplash.com/photo-1628151015968-3a4429e9ef04?q=80&w=2072&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1572375992501-4b0892d50c69?q=80&w=1973&auto=format&fit=crop'
-    ]
-  },
+
+  {
+  id: 1,
+  name: 'Kaos Suporter "One Pride"',
+  price: 'Rp 120.000',
+  image: 'Kaos.jpeg',
+  thumbnails: [
+    '/kaos.jpeg'
+  ]
+},
+  {
+  id: 2,
+  name: 'Syal Rajut Klasik',
+  price: 'Rp 85.000',
+  image: 'Sal.jpeg',
+  thumbnails: [
+    '/syal.jpeg'
+  ]
+},
+  {
+  id: 3,
+  name: 'Stiker Pack Tribun',
+  price: 'Rp 25.000',
+  image: '/stiker.jpeg',
+  thumbnails: [
+    '/stiker.jpeg'
+  ]
+},
 ];

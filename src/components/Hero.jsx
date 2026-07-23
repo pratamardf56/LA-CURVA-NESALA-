@@ -32,8 +32,8 @@ const Hero = () => {
           <span className="text-white">ONE PRIDE</span>
         </h1>
         
-        <p className="hero-subtitle animate-fade-up delay-1">
-          Mendukung Tim Sekolah dengan Sportivitas, Kreativitas, dan Kebersamaan.
+        <p className="hero-subtitle animatas, dan Kebersamaan.te-fade-up delay-1">
+          Dicky Love Kurukuk
           SMKN 1 LEMAHSUGIH
         </p>
         

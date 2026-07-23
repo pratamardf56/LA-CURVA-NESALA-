@@ -12,7 +12,7 @@ const Chant = () => {
               Chant <span className="text-gradient">Minggu Ini</span>
             </h2>
             <p className="chant-subtitle">
-              Hafalkan dan nyanyikan bersama dengan lantang di tribun untuk membakar semangat tim!
+              
             </p>
           </div>
           

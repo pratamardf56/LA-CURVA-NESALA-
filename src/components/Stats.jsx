@@ -24,7 +24,7 @@ const Stats = () => {
     },
     {
       icon: <Calendar size={32} />,
-      value: '28 September 2025',
+      value: '2025',
       label: 'Didirikan',
       color: 'gold'
     }
