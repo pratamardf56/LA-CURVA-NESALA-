@@ -46,12 +46,14 @@
 }
 
 .nav-link {
-  font-size: 0.9rem;
+  font-family: var(--font-subheading);
+  font-size: 0.95rem;
   font-weight: 500;
   color: var(--color-text-main);
   opacity: 0.8;
   transition: opacity var(--transition-fast), color var(--transition-fast);
   position: relative;
+  letter-spacing: 0.5px;
 }
 
 .nav-link:hover {
@@ -112,10 +114,12 @@
 }
 
 .mobile-nav-link {
-  font-size: 1rem;
+  font-family: var(--font-subheading);
+  font-size: 1.1rem;
   font-weight: 500;
   display: block;
   padding: 8px 0;
+  letter-spacing: 0.5px;
 }
 
 .w-full {
@@ -148,4 +152,10 @@
   .nav-link {
     font-size: 0.85rem;
   }
+  .logo-image {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    display: block;
+}
 }

@@ -19,7 +19,6 @@ const Navbar = () => {
     { name: 'Home', href: '#' },
     { name: 'Tentang Kami', href: '#tentang' },
     { name: 'Struktur Organisasi', href: '#struktur' },
-    { name: 'Jadwal', href: '#jadwal' },
     { name: 'Galeri', href: '#galeri' },
     { name: 'Chant', href: '#chant' },
     { name: 'Berita', href: '#berita' },

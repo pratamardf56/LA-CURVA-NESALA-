@@ -10,7 +10,7 @@ const CTA = () => {
         <div className="cta-content">
           <h2 className="cta-title">
             Jadilah Bagian dari <br />
-            <span className="text-gold">Kebanggaan Sekolah</span>
+            <span className="text-gold">LA-CURVA SMKN 1 LEMAHSUGIH</span>
           </h2>
           <p className="cta-subtitle">
             Tunjukkan loyalitasmu. Bersama kita kuat, bersama kita juara!

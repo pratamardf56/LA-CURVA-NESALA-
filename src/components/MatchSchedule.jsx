@@ -1,123 +1,120 @@
-import React, { useState, useEffect } from 'react';
-import { MapPin, Calendar, Clock, ChevronRight } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
 import './MatchSchedule.css';
+import logoSekolah from '../assets/logos/smkn1lms.webp';
+import logoLcnShield from '../assets/logos/logo_lcn_shield.jpg';
+import logoLcnCircle from '../assets/logos/logo_lcn_circle.jpg';
 
-const MatchSchedule = () => {
-  const matchDate = new Date('2026-10-14T15:30:00+07:00').getTime();
-  
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0, hours: 0, minutes: 0, seconds: 0
-  });
-  const [matchStatus, setMatchStatus] = useState('upcoming'); // 'upcoming', 'ongoing', 'finished'
+/**
+ * Komponen yang memuat gambar dan menghapus background putih/terang
+ * menggunakan Canvas API, sehingga logo tampil transparan di atas
+ * background gelap tanpa merusak warna logo itu sendiri.
+ */
+const TransparentBgImg = ({ src, alt, className, threshold = 230 }) => {
+  const [processedSrc, setProcessedSrc] = useState(null);
+  const canvasRef = useRef(null);
 
   useEffect(() => {
-    const calculateTimeLeft = () => {
-      const now = new Date().getTime();
-      const difference = matchDate - now;
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
 
-      if (difference > 0) {
-        setTimeLeft({
-          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-          minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
-          seconds: Math.floor((difference % (1000 * 60)) / 1000)
-        });
-        setMatchStatus('upcoming');
-      } else {
-        // If passed, check if within 2 hours (7200000 ms)
-        if (difference > -7200000) {
-          setMatchStatus('ongoing');
-        } else {
-          setMatchStatus('finished');
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imageData.data;
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        // Jika piksel putih/terang → jadikan transparan
+        if (r >= threshold && g >= threshold && b >= threshold) {
+          data[i + 3] = 0;
         }
       }
+
+      ctx.putImageData(imageData, 0, 0);
+      setProcessedSrc(canvas.toDataURL('image/png'));
     };
+    img.src = src;
+  }, [src, threshold]);
 
-    calculateTimeLeft(); // Initial call
-    const timer = setInterval(calculateTimeLeft, 1000);
-    
-    return () => clearInterval(timer);
-  }, []);
-
+  // Tampilkan gambar asli sementara proses belum selesai
   return (
-    <section className="section match-section" id="jadwal">
+    <img
+      src={processedSrc || src}
+      alt={alt}
+      className={className}
+    />
+  );
+};
+
+const MatchSchedule = () => {
+  return (
+    <section className="section logo-section" id="jadwal">
       <div className="container">
-        <h2 className="section-title">
-          <span className="text-gradient">Jadwal</span> Pertandingan Terdekat
+        <h2 className="section-title text-center animate-fade">
+          <span className="text-gradient">Logo Kebanggaan</span> Sekolah
         </h2>
-        <p className="section-subtitle">
-          Dukung tim kebanggaan kita langsung di tribun. Jangan biarkan mereka berjuang sendirian!
-        </p>
-
-        <div className="match-card">
-          <div className="match-teams">
-            <div className="team home-team">
-              <div className="team-logo home-logo">
-                <span className="logo-placeholder">LCN</span>
+        
+        <div className="logo-container">
+          {/* Baris Atas: Logo SMKN 1 LEMAHSUGIH */}
+          <div className="logo-top-row animate-fade delay-1">
+            <div className="logo-card">
+              <div className="logo-image-wrapper logo-image-wrapper--transparent">
+                <TransparentBgImg
+                  src={logoSekolah}
+                  alt="Logo SMKN 1 LEMAHSUGIH"
+                  className="logo-img"
+                  threshold={230}
+                />
               </div>
-              <h3 className="team-name">SMKN 1 LEMAHSUGIH</h3>
-            </div>
-            
-            <div className="match-vs">
-              <span>VS</span>
-            </div>
-            
-            <div className="team away-team">
-              <div className="team-logo away-logo">
-                <span className="logo-placeholder">SM</span>
-              </div>
-              <h3 className="team-name">SMA MERDEKA</h3>
+              <h3 className="logo-title">SMKN 1 LEMAHSUGIH</h3>
+              <span className="logo-subtitle">Pilar Pendidikan &amp; Karakter</span>
             </div>
           </div>
 
-          <div className="match-info">
-            <div className="info-item">
-              <Calendar size={20} className="text-blue" />
-              <span>minggu, 14 Oktober 2026</span>
+          {/* Baris Bawah: Logo LA-CURVA NESALA Shield & Circle */}
+          <div className="logo-bottom-row animate-fade delay-2">
+            
+            {/* Logo Left: LA-CURVA NESALA Shield */}
+            <div className="logo-card">
+              <div className="logo-image-wrapper">
+                <img
+                  src={logoLcnShield}
+                  alt="Logo LA-CURVA NESALA - High Mentality Supporter"
+                  className="logo-img"
+                />
+              </div>
+              <h3 className="logo-title">LA-CURVA NESALA</h3>
+              <span className="logo-subtitle">Loyalitas Tanpa Batas</span>
             </div>
-            <div className="info-item">
-              <Clock size={20} className="text-gold" />
-              <span>15:30 WIB</span>
-            </div>
-            <div className="info-item">
-              <MapPin size={20} className="text-blue" />
-              <span>Stadion Utama NESALA</span>
-            </div>
-          </div>
 
-          {matchStatus === 'upcoming' ? (
-            <div className="match-countdown">
-              <div className="countdown-item">
-                <span className="countdown-value">{String(timeLeft.days).padStart(2, '0')}</span>
-                <span className="countdown-label">Hari</span>
-              </div>
-              <div className="countdown-item">
-                <span className="countdown-value">{String(timeLeft.hours).padStart(2, '0')}</span>
-                <span className="countdown-label">Jam</span>
-              </div>
-              <div className="countdown-item">
-                <span className="countdown-value">{String(timeLeft.minutes).padStart(2, '0')}</span>
-                <span className="countdown-label">Menit</span>
-              </div>
-              <div className="countdown-item">
-                <span className="countdown-value text-gold">{String(timeLeft.seconds).padStart(2, '0')}</span>
-                <span className="countdown-label">Detik</span>
-              </div>
-            </div>
-          ) : (
-            <div className="match-status-message" style={{ textAlign: 'center', marginBottom: '40px', padding: '20px', background: 'rgba(255, 255, 255, 0.05)', borderRadius: '12px' }}>
-              <h3 style={{ color: matchStatus === 'ongoing' ? 'var(--color-accent-gold)' : 'var(--color-text-muted)', fontSize: '1.5rem', margin: 0 }}>
-                {matchStatus === 'ongoing' ? '🔥 Pertandingan Sedang Berlangsung 🔥' : 'Pertandingan Telah Selesai'}
-              </h3>
-            </div>
-          )}
+            {/* Vertical separation line (hidden in mobile) */}
+            <div className="logo-divider"></div>
 
-          <div className="match-action">
-            <button className="btn btn-primary">
-              Detail Pertandingan <ChevronRight size={20} />
-            </button>
+            {/* Logo Right: LA-CURVA NESALA Circle */}
+            <div className="logo-card">
+              <div className="logo-image-wrapper">
+                <img
+                  src={logoLcnCircle}
+                  alt="Logo LA-CURVA NESALA - Strength In Unity"
+                  className="logo-img"
+                />
+              </div>
+              <h3 className="logo-title">STRENGTH IN UNITY</h3>
+              <span className="logo-subtitle">Semangat &amp; Kebersamaan</span>
+            </div>
+
           </div>
         </div>
+
+        {/* Deskripsi di bawah logo */}
+        <p className="logo-description text-center animate-fade delay-3">
+          Tiga logo ini merupakan simbol identitas dan kebanggaan SMKN 1 LEMAHSUGIH serta LA-CURVA NESALA sebagai wujud persatuan, loyalitas, dan semangat seluruh keluarga besar sekolah.
+        </p>
       </div>
     </section>
   );

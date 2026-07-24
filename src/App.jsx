@@ -10,10 +10,17 @@ import Merchandise from './components/Merchandise';
 import VisionMission from './components/VisionMission';
 import CTA from './components/CTA';
 import Footer from './components/Footer';
+import { IMAGES } from './data/siteData';
 
 function App() {
   return (
     <>
+      <div 
+        className="global-background" 
+        style={{ backgroundImage: `url(${IMAGES.heroBackground})` }}
+      >
+        <div className="global-background-overlay"></div>
+      </div>
       <Navbar />
       <main>
         <Hero />

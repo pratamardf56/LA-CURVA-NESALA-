@@ -17,8 +17,9 @@
   --color-border-focus: rgba(26, 86, 255, 0.5);
 
   /* Typography */
-  --font-heading: 'Poppins', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-heading: 'Bebas Neue', sans-serif;
+  --font-subheading: 'Oswald', sans-serif;
+  --font-body: 'Barlow Condensed', sans-serif;
 
   /* Shadows & Effects */
   --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
@@ -97,11 +98,13 @@ ul {
 }
 
 .section-subtitle {
+  font-family: var(--font-subheading);
   color: var(--color-text-muted);
   text-align: center;
   max-width: 600px;
   margin: 0 auto 3rem;
   font-size: 1.1rem;
+  letter-spacing: 0.5px;
 }
 
 /* Button Styles */
@@ -180,3 +183,44 @@ ul {
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
+
+/* Global Background Setup */
+.global-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -10;
+  pointer-events: none;
+}
+
+.global-background-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 5, 8, 0.88) 0%,
+    rgba(5, 5, 8, 0.94) 50%,
+    rgba(5, 5, 8, 0.98) 100%
+  );
+}
+
+/* Make all sections transparent to let the global background show through */
+.section, 
+.merch-section, 
+.news-section, 
+.cta-section, 
+.chant-section, 
+.gallery-section, 
+.logo-section, 
+.stats-section {
+  background-color: transparent !important;
+}
+

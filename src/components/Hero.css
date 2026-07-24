@@ -66,11 +66,13 @@
 }
 
 .hero-subtitle {
-  font-size: 1.3rem;
+  font-family: var(--font-subheading);
+  font-size: 1.4rem;
   color: var(--color-text-muted);
   max-width: 650px;
   margin: 0 auto 40px;
   font-weight: 400;
+  letter-spacing: 0.5px;
 }
 
 .hero-actions {

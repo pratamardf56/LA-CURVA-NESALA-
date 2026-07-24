@@ -51,9 +51,11 @@
 }
 
 .cta-subtitle {
+  font-family: var(--font-subheading);
   font-size: 1.2rem;
   color: var(--color-text-muted);
   margin-bottom: 40px;
+  letter-spacing: 0.5px;
 }
 
 .cta-btn {

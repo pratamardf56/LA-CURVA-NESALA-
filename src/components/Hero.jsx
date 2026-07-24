@@ -33,7 +33,7 @@ const Hero = () => {
         </h1>
         
         <p className="hero-subtitle animatas, dan Kebersamaan.te-fade-up delay-1">
-          Dicky Love Kurukuk
+         One School. Many Dreams. Endless Unity
           SMKN 1 LEMAHSUGIH
         </p>
         
