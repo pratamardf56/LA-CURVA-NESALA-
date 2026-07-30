@@ -113,7 +113,7 @@ const MatchSchedule = () => {
 
         {/* Deskripsi di bawah logo */}
         <p className="logo-description text-center animate-fade delay-3">
-          Tiga logo ini merupakan simbol identitas dan kebanggaan SMKN 1 LEMAHSUGIH serta LA-CURVA NESALA sebagai wujud persatuan, loyalitas, dan semangat seluruh keluarga besar sekolah.
+          Tiga logo ini merupakan simbol identitas SMKN 1 LEMAHSUGIH serta LA-CURVA NESALA sebagai wujud persatuan, loyalitas, dan semangat seluruh keluarga besar sekolah.
         </p>
       </div>
     </section>

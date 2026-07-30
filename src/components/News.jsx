@@ -68,17 +68,22 @@ const News = () => {
                   />
                   <div className="news-img-overlay" />
                 </div>
-                <div className="news-sec-body">
-                  <span className="news-date-tag">
-                    <Calendar size={12} />
-                    {item.date}
-                  </span>
-                  <h3 className="news-sec-title">{item.title}</h3>
-                  <p className="news-excerpt news-excerpt-sm">{item.excerpt}</p>
-                  <button className="news-read-more news-read-more-sm">
-                    Baca <ArrowRight size={14} />
-                  </button>
-                </div>
+<div className="news-sec-body">
+
+    <span className="news-category">
+        {item.category}
+    </span>
+
+    <h3 className="news-sec-title">
+        {item.title}
+    </h3>
+
+    <span className="news-date-tag">
+        <Calendar size={12}/>
+        {item.date}
+    </span>
+
+</div>
               </div>
             ))}
           </div>
