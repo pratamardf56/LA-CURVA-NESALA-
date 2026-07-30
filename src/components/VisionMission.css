@@ -1,93 +1,202 @@
+/* ===========================
+   VISION & MISSION CSS
+   =========================== */
+
 .vision-section {
   position: relative;
-  padding: 150px 0;
+  padding: var(--section-padding) 0;
+  overflow: hidden;
+}
+
+/* ---- BACKGROUND ---- */
+.vm-background {
+  position: absolute;
+  inset: 0;
   background-size: cover;
   background-position: center;
-  background-attachment: fixed; /* Simple parallax */
+  background-attachment: fixed;
+  transform: scale(1.05);
+  transition: transform 0.1s linear;
+}
+
+.vm-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(4, 4, 10, 0.95) 0%,
+    rgba(4, 4, 10, 0.88) 50%,
+    rgba(4, 4, 10, 0.95) 100%
+  );
+}
+
+.vm-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---- HEADER ---- */
+.vm-header {
+  margin-bottom: 60px;
+}
+
+/* ---- GRID ---- */
+.vm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+/* ---- CARDS ---- */
+.vm-card {
+  position: relative;
+  background: rgba(10, 10, 20, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 48px 40px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vm-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.vm-card:hover {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.visi-card {
+  border-top: 3px solid var(--color-primary-blue);
+}
+
+.visi-card:hover {
+  border-color: var(--color-primary-blue);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(26, 86, 255, 0.15);
+}
+
+.misi-card {
+  border-top: 3px solid var(--color-accent-gold);
+}
+
+.misi-card:hover {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(245, 197, 24, 0.12);
+}
+
+/* ---- CARD HEADER ---- */
+.vm-card-header {
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
+  gap: 16px;
+  margin-bottom: 28px;
 }
 
-.vision-bg-overlay {
+.vm-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.15em;
+}
+
+.visi-card .vm-label {
+  color: var(--color-primary-blue);
+}
+
+.misi-card .vm-label {
+  color: var(--color-accent-gold);
+}
+
+.vm-divider {
+  flex: 1;
+  height: 1px;
+}
+
+.visi-card .vm-divider {
+  background: linear-gradient(to right, rgba(26, 86, 255, 0.5), transparent);
+}
+
+.misi-card .vm-divider {
+  background: linear-gradient(to right, rgba(245, 197, 24, 0.5), transparent);
+}
+
+/* ---- VISI QUOTE ---- */
+.vm-quote {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  border-left: 3px solid rgba(26, 86, 255, 0.4);
+  padding-left: 24px;
+}
+
+/* ---- MISI LIST ---- */
+.vm-misi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.vm-misi-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+
+.vm-misi-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  color: var(--color-accent-gold);
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ---- ORNAMENT ---- */
+.vm-ornament {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(5, 5, 8, 0.85);
-  backdrop-filter: blur(3px);
-  z-index: 1;
-}
-
-.vision-content {
-  position: relative;
-  z-index: 2;
-  max-width: 900px;
-}
-
-.vision-title {
-  font-size: 3.5rem;
-  letter-spacing: 2px;
-  margin-bottom: 40px;
-  text-transform: uppercase;
-}
-
-.vision-text-wrapper {
-  background: rgba(20, 20, 28, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 40px;
-  border-radius: var(--border-radius-lg);
-  box-shadow: var(--shadow-card);
-  backdrop-filter: blur(10px);
-  position: relative;
-}
-
-.vision-text-wrapper::before,
-.vision-text-wrapper::after {
-  content: '"';
-  font-family: var(--font-heading);
-  font-size: 6rem;
-  color: rgba(26, 86, 255, 0.2);
-  position: absolute;
+  bottom: -20px;
+  right: 24px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 8rem;
+  letter-spacing: 0.05em;
   line-height: 1;
+  opacity: 0.04;
+  pointer-events: none;
+  user-select: none;
 }
 
-.vision-text-wrapper::before {
-  top: -20px;
-  left: 20px;
+.visi-card .vm-ornament {
+  color: var(--color-primary-blue);
 }
 
-.vision-text-wrapper::after {
-  bottom: -60px;
-  right: 20px;
+.misi-card .vm-ornament {
+  color: var(--color-accent-gold);
 }
 
-.vision-text {
-  font-family: var(--font-heading);
-  font-size: 1.8rem;
-  line-height: 1.6;
-  font-weight: 600;
-  color: var(--color-text-main);
-  position: relative;
-  z-index: 2;
-}
-
+/* ===========================
+   RESPONSIVE
+   =========================== */
 @media (max-width: 768px) {
-  .vision-section {
-    padding: 100px 0;
+  .vm-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
-  
-  .vision-title {
-    font-size: 2.5rem;
+
+  .vm-card {
+    padding: 32px 24px;
   }
-  
-  .vision-text {
-    font-size: 1.3rem;
-  }
-  
-  .vision-text-wrapper {
-    padding: 30px 20px;
+
+  .vm-background {
+    background-attachment: scroll;
   }
 }

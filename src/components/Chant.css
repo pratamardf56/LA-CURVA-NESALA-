@@ -1,115 +1,181 @@
+/* ===========================
+   CHANT SECTION CSS
+   =========================== */
+
 .chant-section {
-  background-color: #050508;
-  background-image: 
-    radial-gradient(circle at 100% 0%, rgba(26, 86, 255, 0.15) 0%, transparent 40%),
-    radial-gradient(circle at 0% 100%, rgba(255, 215, 0, 0.05) 0%, transparent 40%);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
 }
 
-.chant-content {
+/* ---- ACCORDION LIST ---- */
+.chant-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+
+/* ---- CHANT ITEM ---- */
+.chant-item {
+  border-bottom: 1px solid var(--color-border);
+  transition: background 0.3s ease;
+}
+
+.chant-item:last-child {
+  border-bottom: none;
+}
+
+.chant-item.open {
+  background: rgba(26, 86, 255, 0.04);
+}
+
+/* ---- HEADER ---- */
+.chant-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 60px;
-}
-
-.chant-header {
-  flex: 1;
-}
-
-.text-left {
-  text-align: left;
-}
-
-.chant-subtitle {
-  font-family: var(--font-subheading);
-  color: var(--color-text-muted);
-  font-size: 1.1rem;
-  max-width: 400px;
-  line-height: 1.6;
-  letter-spacing: 0.5px;
-}
-
-.chant-card {
-  flex: 1.2;
-  background: var(--color-bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--border-radius-lg);
-  padding: 40px;
-  backdrop-filter: blur(10px);
-  position: relative;
-  box-shadow: var(--shadow-card);
-}
-
-.chant-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
   width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, var(--color-primary-blue), var(--color-accent-gold));
-  border-top-left-radius: var(--border-radius-lg);
-  border-top-right-radius: var(--border-radius-lg);
+  padding: 24px 32px;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s ease;
+}
+
+.chant-header:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+.chant-item.open .chant-header {
+  background: transparent;
+}
+
+.chant-header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.chant-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: rgba(26, 86, 255, 0.35);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  min-width: 40px;
+  transition: color 0.3s ease;
+}
+
+.chant-item.open .chant-num {
+  color: var(--color-primary-blue);
 }
 
 .chant-title {
-  font-size: 1.8rem;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  transition: color 0.3s ease;
+}
+
+.chant-item.open .chant-title,
+.chant-header:hover .chant-title {
   color: var(--color-text-main);
-  margin-bottom: 24px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
 }
 
-.chant-lyrics {
-  font-family: var(--font-heading);
-  font-size: 1.2rem;
-  line-height: 1.8;
-  color: #d0d0d0;
-  margin-bottom: 32px;
-  font-style: italic;
-  font-weight: 500;
+.chant-chevron {
+  color: var(--color-text-muted);
+  transition: transform 0.35s ease, color 0.3s ease;
+  flex-shrink: 0;
 }
 
-.chant-actions {
+.chant-item.open .chant-chevron {
+  transform: rotate(180deg);
+  color: var(--color-primary-blue);
+}
+
+/* ---- BODY ---- */
+.chant-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chant-item.open .chant-body {
+  grid-template-rows: 1fr;
+}
+
+.chant-body-inner {
+  overflow: hidden;
+}
+
+/* ---- LYRICS ---- */
+.chant-lyrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 32px;
+  padding: 0 32px 28px;
+  border-top: 1px solid rgba(255,255,255,0.04);
+  margin: 0 32px;
+  padding-top: 24px;
+}
+
+.chant-lyric-line {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+
+.chant-divider-line {
+  grid-column: 1 / -1;
+  height: 1px;
+  background: rgba(255,255,255,0.05);
+  margin: 6px 0;
+}
+
+/* ---- FOOTER ---- */
+.chant-footer {
+  padding: 0 32px 28px;
   display: flex;
+  align-items: center;
   gap: 16px;
 }
 
-.chant-btn {
-  padding: 12px 24px;
+.chant-tiktok-btn {
+  border-radius: 6px;
 }
 
-@media (max-width: 992px) {
-  .chant-content {
-    flex-direction: column;
-    gap: 40px;
-  }
-  
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 768px) {
   .chant-header {
-    text-align: center;
+    padding: 20px 20px;
   }
-  
-  .text-left {
-    text-align: center;
-  }
-  
-  .chant-subtitle {
-    margin: 0 auto;
-  }
-  
-  .chant-card {
-    width: 100%;
-  }
-}
 
-@media (max-width: 576px) {
-  .chant-actions {
-    flex-direction: column;
+  .chant-num {
+    font-size: 1.5rem;
+    min-width: 30px;
   }
-  
-  .chant-btn {
-    width: 100%;
+
+  .chant-title {
+    font-size: 0.9rem;
+  }
+
+  .chant-lyrics-grid {
+    grid-template-columns: 1fr;
+    margin: 0 20px;
+    padding: 20px 0;
+  }
+
+  .chant-footer {
+    padding: 0 20px 20px;
   }
 }

@@ -1,0 +1,168 @@
+/* ===========================
+   VIDEO GALLERY SECTION
+   =========================== */
+
+.video-gallery-section {
+  overflow: hidden;
+}
+
+/* ---- GRID ---- */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* ---- VIDEO CARD ---- */
+.video-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.35s ease;
+  cursor: pointer;
+}
+
+.video-card:hover {
+  border-color: rgba(26, 86, 255, 0.35);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 24px rgba(26, 86, 255, 0.12);
+}
+
+/* ---- THUMBNAIL ---- */
+.video-thumb {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.video-thumb-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s ease;
+}
+
+.video-card:hover .video-thumb-bg {
+  transform: scale(1.06);
+}
+
+.video-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(4, 4, 10, 0.8) 0%,
+    rgba(4, 4, 10, 0.3) 60%,
+    rgba(4, 4, 10, 0.2) 100%
+  );
+  transition: background 0.3s ease;
+}
+
+.video-card:hover .video-thumb-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(4, 4, 10, 0.7) 0%,
+    rgba(26, 86, 255, 0.15) 100%
+  );
+}
+
+/* ---- PLAY BUTTON ---- */
+.video-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  width: 60px;
+  height: 60px;
+  background: rgba(26, 86, 255, 0.85);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 0 30px rgba(26, 86, 255, 0.5);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.3s ease;
+}
+
+.video-card:hover .video-play-btn {
+  transform: translate(-50%, -50%) scale(1);
+  box-shadow: 0 0 50px rgba(26, 86, 255, 0.7);
+  background: var(--color-primary-blue);
+}
+
+/* ---- VIEWS ---- */
+.video-views {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  padding: 3px 8px;
+  backdrop-filter: blur(8px);
+}
+
+/* ---- INFO ---- */
+.video-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.video-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  letter-spacing: 0.03em;
+}
+
+.video-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.video-link-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary-blue);
+  margin-top: 6px;
+  transition: gap 0.2s ease;
+}
+
+.video-card:hover .video-link-label {
+  gap: 10px;
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 768px) {
+  .video-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+}

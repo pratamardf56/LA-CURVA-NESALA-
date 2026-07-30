@@ -15,7 +15,7 @@ const CTA = () => {
           <p className="cta-subtitle">
             Tunjukkan loyalitasmu. Bersama kita kuat, bersama kita juara!
           </p>
-          <a href="https://instagram.com/la-curvanesala" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg cta-btn">
+          <a href="https://instagram.com/la_curvanesala" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg cta-btn">
             <Users size={24} /> Gabung Sekarang
           </a>
         </div>

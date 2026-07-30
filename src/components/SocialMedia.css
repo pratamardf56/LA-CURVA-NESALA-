@@ -1,0 +1,190 @@
+/* ===========================
+   SOCIAL MEDIA SECTION
+   =========================== */
+
+.social-section {
+  overflow: hidden;
+}
+
+/* ---- GRID ---- */
+.social-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* ---- INFO COLUMN ---- */
+.social-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.social-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+  margin-bottom: 36px;
+}
+
+/* ---- SOCIAL LINKS ---- */
+.social-links-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.social-link-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+
+.social-link-card:hover {
+  border-color: rgba(26, 86, 255, 0.35);
+  background: var(--color-bg-card-hover);
+  transform: translateX(6px);
+}
+
+.social-link-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.instagram-icon {
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: #fff;
+}
+
+.tiktok-icon {
+  background: #010101;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.social-link-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.social-platform {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.social-handle {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text-main);
+}
+
+.social-arrow {
+  color: var(--color-text-muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.social-link-card:hover .social-arrow {
+  color: var(--color-primary-blue);
+  transform: translateX(3px);
+}
+
+/* ---- POSTS COLUMN ---- */
+.social-posts-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.social-posts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.social-post {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  display: block;
+}
+
+.social-post-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.social-post:hover .social-post-img {
+  transform: scale(1.06);
+}
+
+.social-post-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 86, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.social-post:hover .social-post-overlay {
+  opacity: 1;
+}
+
+.social-post-likes {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.06em;
+}
+
+.social-ig-btn {
+  align-self: center;
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 1024px) {
+  .social-grid {
+    gap: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  .social-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .social-posts-col {
+    order: -1;
+  }
+}

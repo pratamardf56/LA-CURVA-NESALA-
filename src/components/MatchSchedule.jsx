@@ -56,7 +56,7 @@ const MatchSchedule = () => {
     <section className="section logo-section" id="jadwal">
       <div className="container">
         <h2 className="section-title text-center animate-fade">
-          <span className="text-gradient">Logo Kebanggaan</span> Sekolah
+          <span className="text-gradient">School Pride</span> Logo
         </h2>
         
         <div className="logo-container">

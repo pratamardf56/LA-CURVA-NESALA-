@@ -1,0 +1,154 @@
+/* ===========================
+   EVENTS SECTION CSS
+   =========================== */
+
+.events-section {
+  overflow: hidden;
+}
+
+/* ---- SCROLL ROW ---- */
+.events-scroll-wrapper {
+  overflow-x: auto;
+  overflow-y: visible;
+  padding-bottom: 16px;
+  /* Hide scrollbar but keep functionality */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(26, 86, 255, 0.3) transparent;
+}
+
+.events-scroll-wrapper::-webkit-scrollbar {
+  height: 4px;
+}
+
+.events-scroll-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.events-scroll-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(26, 86, 255, 0.3);
+  border-radius: 2px;
+}
+
+.events-row {
+  display: flex;
+  gap: 20px;
+  padding: 4px 4px 12px;
+}
+
+/* ---- EVENT CARD ---- */
+.event-card {
+  flex: 0 0 300px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  transition: all 0.35s ease;
+  scroll-snap-align: start;
+}
+
+.event-card:hover {
+  border-color: rgba(26, 86, 255, 0.3);
+  transform: translateY(-5px);
+  box-shadow: 0 16px 50px rgba(0,0,0,0.5), 0 0 20px rgba(26, 86, 255, 0.1);
+}
+
+/* ---- IMAGE ---- */
+.event-img-wrapper {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+}
+
+.event-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.event-card:hover .event-img {
+  transform: scale(1.06);
+}
+
+.event-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(4, 4, 10, 0.7) 0%,
+    transparent 60%
+  );
+}
+
+/* ---- STATUS BADGE ---- */
+.event-status-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+  backdrop-filter: blur(8px);
+}
+
+.event-status-badge.upcoming {
+  background: rgba(26, 86, 255, 0.75);
+  color: #fff;
+  border: 1px solid rgba(26, 86, 255, 0.5);
+}
+
+.event-status-badge.done {
+  background: rgba(100, 100, 110, 0.65);
+  color: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ---- INFO ---- */
+.event-info {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.event-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+
+.event-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.event-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.event-meta-item svg {
+  color: var(--color-primary-blue);
+  flex-shrink: 0;
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 768px) {
+  .event-card {
+    flex: 0 0 270px;
+  }
+}
