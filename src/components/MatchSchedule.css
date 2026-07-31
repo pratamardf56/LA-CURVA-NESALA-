@@ -201,12 +201,12 @@
 /* Responsive adjustments */
 @media (max-width: 900px) {
   .logo-bottom-row {
-    gap: 30px;
+    gap: 24px;
   }
   
   .logo-card {
     width: 280px;
-    padding: 30px 20px;
+    padding: 28px 18px;
   }
   
   .logo-image-wrapper {
@@ -217,34 +217,100 @@
 
 @media (max-width: 768px) {
   .logo-container {
-    gap: 30px;
+    gap: 24px;
   }
 
-  .logo-bottom-row {
-    flex-direction: column;
-    align-items: center;
-    gap: 30px;
-  }
-  
-  .logo-card {
+  .logo-top-row {
     width: 100%;
-    max-width: 320px;
-    padding: 35px 25px;
   }
-  
+
+  .logo-top-row .logo-card {
+    margin: 0 auto;
+  }
+
+  /* Bottom row stays side by side on mobile to keep the triangle layout */
+  .logo-bottom-row {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 8px;
+  }
+
+  .logo-bottom-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .logo-card {
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 260px;
+    padding: 22px 14px;
+  }
+
   .logo-image-wrapper {
-    width: 150px;
-    height: 150px;
+    width: 110px;
+    height: 110px;
+    margin-bottom: 16px;
+  }
+
+  .logo-title {
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+  }
+
+  .logo-subtitle {
+    font-size: 0.78rem;
   }
 
   .logo-divider {
-    display: none; /* Hide vertical line on mobile as requested */
+    display: none;
   }
   
   .logo-description {
-    font-size: 0.95rem;
-    padding: 20px 10px;
+    font-size: 0.9rem;
+    padding: 16px 10px;
     margin-top: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-container {
+    gap: 20px;
+  }
+
+  .logo-bottom-row {
+    gap: 12px;
+  }
+
+  .logo-card {
+    padding: 18px 10px;
+    max-width: 100%;
+  }
+
+  .logo-image-wrapper {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 12px;
+  }
+
+  .logo-title {
+    font-size: 0.92rem;
+    letter-spacing: 0.3px;
+  }
+
+  .logo-subtitle {
+    font-size: 0.72rem;
+  }
+
+  .logo-description {
+    font-size: 0.85rem;
+    padding: 14px 6px;
   }
 }
 

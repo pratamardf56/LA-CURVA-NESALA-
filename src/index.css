@@ -65,7 +65,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 112px;
 }
 
 body {
@@ -345,7 +345,9 @@ img {
 }
 
 @media (max-width: 640px) {
-  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: repeat(2, minmax(150px, 1fr)); gap: 20px; }
+  .grid-3 { grid-template-columns: repeat(3, minmax(150px, 1fr)); gap: 16px; }
+  .grid-4 { grid-template-columns: repeat(4, minmax(130px, 1fr)); gap: 12px; }
 }
 
 /* ===== TYPOGRAPHY UTILITIES ===== */
@@ -606,6 +608,12 @@ img {
   :root {
     --section-padding: var(--section-padding-md);
     --container-pad: 24px;
+  }
+}
+
+@media (max-width: 1023px) {
+  html {
+    scroll-padding-top: 112px;
   }
 }
 
