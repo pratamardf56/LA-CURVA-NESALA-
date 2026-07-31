@@ -69,7 +69,6 @@ const History = () => {
 
                 {/* Card */}
                 <div className="history-card">
-                  <div className="history-icon">{item.icon}</div>
                   <div className="history-card-content">
                     <span className="history-month">{item.month}</span>
                     <h3 className="history-card-title">{item.title}</h3>

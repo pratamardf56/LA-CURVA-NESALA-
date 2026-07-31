@@ -139,19 +139,6 @@
   background: linear-gradient(to left, rgba(26, 86, 255, 0.4), transparent);
 }
 
-.history-icon {
-  font-size: 2rem;
-  flex-shrink: 0;
-  width: 52px;
-  height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-primary-blue-dim);
-  border-radius: 12px;
-  border: 1px solid rgba(26, 86, 255, 0.2);
-}
-
 .history-card-content {
   flex: 1;
 }
