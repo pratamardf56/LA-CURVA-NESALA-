@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>LA Curva Nesala</title>
+    <script>
+      (function () {
+        var base = '/LA-CURVA-NESALA-/';
+        var rest = window.location.pathname.slice(base.length);
+        if (rest) {
+          window.location.replace(base + '?redirect=' + encodeURIComponent(rest));
+        } else {
+          window.location.replace(base);
+        }
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Search, ShoppingBag, Menu, X, ChevronDown } from 'lucide-react';
 import { IMAGES } from '../data/siteData';
 import './Navbar.css';
@@ -35,27 +36,36 @@ const Navbar = () => {
     return () => window.removeEventListener('keydown', handleEsc);
   }, []);
 
+  const { pathname } = useLocation();
+
+  const goHome = () => {
+    if (pathname === '/') {
+      setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 50);
+    }
+  };
+
   const menuSections = [
-    { name: 'Home', href: '#home' },
+    { name: 'Home', href: '/' },
     {
       name: 'Media',
       key: 'media',
       children: [
-        { name: 'Berita', href: '#berita' },
-        { name: 'Galeri', href: '#galeri' },
-        { name: 'Video', href: '#video' },
+        { name: 'Berita', href: '/berita' },
+        { name: 'Galeri', href: '/galeri' },
+        { name: 'Video', href: '/video' },
       ],
     },
     {
       name: 'Tentang Kami',
       key: 'tentang',
       children: [
-        { name: 'Sejarah', href: '#sejarah' },
-        { name: 'Visi & Misi', href: '#visi' },
-        { name: 'Kontak', href: '#kontak' },
+        { name: 'Tentang Kami', href: '/tentang-kami' },
+        { name: 'Sejarah', href: '/sejarah' },
+        { name: 'Visi & Misi', href: '/visi-misi' },
+        { name: 'Kontak', href: '/kontak' },
       ],
     },
-    { name: 'Toko', href: '#merch' },
+    { name: 'Toko', href: '/toko' },
   ];
 
   const closeMenu = () => {
@@ -76,7 +86,7 @@ const Navbar = () => {
         {/* Main Nav Row */}
         <div className="container navbar-container">
           {/* Logo + Name */}
-          <a href="#home" className="navbar-logo" onClick={() => setSearchOpen(false)}>
+          <Link to="/" className="navbar-logo" onClick={() => { setSearchOpen(false); goHome(); }}>
             <img
               src={IMAGES.logoShield}
               alt="La Curva Nesala Logo"
@@ -86,7 +96,7 @@ const Navbar = () => {
               <span className="navbar-logo-name">LA-CURVA</span>
               <span className="navbar-logo-sub">NESALA</span>
             </div>
-          </a>
+          </Link>
 
           {/* Right Actions: Search, Store, Menu */}
           <div className="navbar-actions">
@@ -98,9 +108,9 @@ const Navbar = () => {
             >
               <Search size={20} />
             </button>
-            <a href="#merch" className="nav-icon-btn" aria-label="Toko" onClick={() => setSearchOpen(false)}>
+            <Link to="/toko" className="nav-icon-btn" aria-label="Toko" onClick={() => setSearchOpen(false)}>
               <ShoppingBag size={20} />
-            </a>
+            </Link>
             <button
               className="nav-icon-btn nav-menu-btn"
               onClick={() => setMenuOpen(true)}
@@ -174,9 +184,9 @@ const Navbar = () => {
                     <ul className="offcanvas-submenu-list">
                       {item.children.map((child) => (
                         <li key={child.href}>
-                          <a href={child.href} className="offcanvas-sublink" onClick={closeMenu}>
+                          <Link to={child.href} className="offcanvas-sublink" onClick={closeMenu}>
                             {child.name}
-                          </a>
+                          </Link>
                         </li>
                       ))}
                     </ul>
@@ -184,9 +194,16 @@ const Navbar = () => {
                 </li>
               ) : (
                 <li key={item.name} className="offcanvas-item">
-                  <a href={item.href} className="offcanvas-link" onClick={closeMenu}>
+                  <Link
+                    to={item.href}
+                    className="offcanvas-link"
+                    onClick={() => {
+                      if (item.href === '/') goHome();
+                      closeMenu();
+                    }}
+                  >
                     {item.name}
-                  </a>
+                  </Link>
                 </li>
               )
             )}
