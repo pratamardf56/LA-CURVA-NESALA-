@@ -1,0 +1,90 @@
+/* ===========================
+   SEJARAH SECTION CSS
+   =========================== */
+
+.sejarah-section {
+  position: relative;
+  padding: var(--section-padding) 0;
+}
+
+.sejarah-header {
+  margin-bottom: 56px;
+}
+
+/* ---- CARD ---- */
+.sejarah-card {
+  max-width: 860px;
+  margin: 0 auto;
+  background: rgba(10, 10, 20, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 3px solid var(--color-primary-blue);
+  border-radius: 20px;
+  padding: 56px 56px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.sejarah-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sejarah-card:hover {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(26, 86, 255, 0.12);
+}
+
+/* ---- ACCENT DIVIDER ---- */
+.sejarah-divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary-blue), transparent);
+  border-radius: 2px;
+  margin: 0 auto 32px;
+}
+
+/* ---- STORY ---- */
+.sejarah-story p {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--color-text-secondary);
+  line-height: 1.9;
+  margin-bottom: 20px;
+  text-align: justify;
+}
+
+.sejarah-story p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 768px) {
+  .sejarah-header {
+    margin-bottom: 40px;
+  }
+
+  .sejarah-card {
+    padding: 36px 24px;
+  }
+
+  .sejarah-story p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .sejarah-card {
+    padding: 30px 20px;
+  }
+}
